@@ -1,0 +1,20 @@
+---
+interface Props {
+  fill: string;
+  class?: string;
+}
+
+const { fill, class: className } = Astro.props;
+const outline = "#0a3b10";
+// Masker og kant skal kunne ses, når hatten har samme farve som omridset
+const detail = fill === outline ? "#fcf3e2" : outline;
+---
+
+<svg viewBox="0 0 200 160" class={className} fill="none" stroke={outline} stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <ellipse cx="100" cy="21" rx="12" ry="15" />
+  <path data-hat fill={fill} d="M30 144C14 142 12 126 22 114C42 90 36 38 100 38C164 38 158 90 178 114C188 126 186 142 170 144C130 132 70 132 30 144Z" />
+  <g data-detail stroke={detail} stroke-width="4" opacity=".55">
+    <path d="M78 62l6 8 6-8M110 62l6 8 6-8M62 84l6 8 6-8M94 84l6 8 6-8M126 84l6 8 6-8" />
+    <path d="M44 118C80 106 120 106 156 118" />
+  </g>
+</svg>

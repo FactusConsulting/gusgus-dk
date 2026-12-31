@@ -8,6 +8,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://gusgus.dk',
   trailingSlash: 'ignore',
+  devToolbar: { enabled: false },
 
   build: {
     format: 'directory',
