@@ -43,8 +43,7 @@ const first = choices[0];
           <button type="button" class="size-20 cursor-pointer bg-size-[320%] bg-position-[50%_38%] rounded-full border-4 border-forest transition-transform hover:scale-110 aria-pressed:outline-4 aria-pressed:outline-offset-4 aria-pressed:outline-forest" style={`background-image:url(${h.photo})`} data-color={h.color} data-photo={h.photo} data-yarn={h.yarn} data-href={orderHref(h.color)} aria-label={h.color} aria-pressed={h === first ? "true" : "false"} />
         ))}
       </div>
-      <p class="mt-10 text-2xl font-semibold text-balance">Introduktionspris: {site.price.intro} kr. plus fragt</p>
-      <p class="mt-1 text-lg text-balance">Gælder de første {site.price.introCount} hatte. Derefter {site.price.normal} kr.</p>
+      <p class="mt-10 text-2xl font-semibold text-balance">Introduktionspris: {site.introPrice} kr. plus fragt</p>
       <a id="try-order" class="mt-6 inline-block rounded-full bg-forest px-8 py-4 text-xl font-semibold text-cream" href={orderHref(first.color)}>Bestil i <span>{first.color.toLowerCase()}</span></a>
       <Image src={threeHats} alt="De tre uldhatte ved siden af hinanden: lilla og orange, blågrøn og gul samt rød og blå" widths={[600, 1000, 1700]} sizes="(min-width: 896px) 848px, 100vw" class="mt-16 h-auto w-full mix-blend-multiply" />
     </section>
