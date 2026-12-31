@@ -2,6 +2,8 @@
 import "@fontsource-variable/fredoka";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Logo from "../assets/logo.svg";
+import Testimonials from "../components/Testimonials.astro";
+import Videos from "../components/Videos.astro";
 import type { ImageMetadata } from "astro";
 import { getImage, Image } from "astro:assets";
 import { hats, nextHat, orderHref } from "../config/hats";
@@ -67,6 +69,10 @@ const first = choices[0];
         <p class="mt-4 text-lg leading-relaxed">Farver og nuancer skifter gennem hele nøglet. Derfor får hver hue sit eget udtryk, og ingen er helt ens.</p>
       </div>
     </section>
+
+    <Videos />
+
+    <Testimonials />
 
     <section class="bg-sand">
       <ol class="mx-auto grid max-w-6xl gap-12 px-6 py-16 text-center md:grid-cols-3 md:py-20">
