@@ -3,10 +3,15 @@ import "@fontsource-variable/fredoka";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hat from "../components/Hat.astro";
 import Logo from "../assets/logo.svg";
+import { getImage, Image } from "astro:assets";
 import { hats, orderHref } from "../config/hats";
+import threeHats from "../assets/hatte/tre-hatte.jpg";
 import { site } from "../config/site";
 
-const first = hats[3];
+const swatches = await Promise.all(
+  hats.map(async ({ color, wool }) => ({ color, wool: (await getImage({ src: wool, width: 440, format: "webp", quality: 65 })).src })),
+);
+const first = swatches[0];
 ---
 
 <BaseLayout>
@@ -26,13 +31,14 @@ const first = hats[3];
     <section class="mx-auto max-w-4xl px-6 py-16 text-center md:py-24">
       <h2 class="text-4xl font-bold md:text-5xl">Hvilken farve er du?</h2>
       <p class="mt-4 text-lg">Tryk på en farve, og prøv hatten.</p>
-      <div id="try-hat"><Hat fill={first.fill} class="mx-auto mt-8 h-auto w-64 md:w-80" /></div>
+      <div id="try-hat"><Hat wool={first.wool} class="mx-auto mt-8 h-auto w-64 md:w-80" /></div>
       <div class="mt-8 flex flex-wrap justify-center gap-4" role="group" aria-label="Vælg farve">
-        {hats.map((h) => (
-          <button type="button" class="size-14 cursor-pointer rounded-full border-4 border-forest transition-transform hover:scale-110 aria-pressed:outline-4 aria-pressed:outline-offset-4 aria-pressed:outline-forest" style={`background:${h.fill}`} data-color={h.color} data-fill={h.fill} data-href={orderHref(h.color)} aria-label={h.color} aria-pressed={h === first ? "true" : "false"} />
+        {swatches.map((h) => (
+          <button type="button" class="size-20 cursor-pointer bg-cover bg-center rounded-full border-4 border-forest transition-transform hover:scale-110 aria-pressed:outline-4 aria-pressed:outline-offset-4 aria-pressed:outline-forest" style={`background-image:url(${h.wool})`} data-color={h.color} data-wool={h.wool} data-href={orderHref(h.color)} aria-label={h.color} aria-pressed={h === first ? "true" : "false"} />
         ))}
       </div>
       <a id="try-order" class="mt-10 inline-block rounded-full bg-forest px-8 py-4 text-xl font-semibold text-cream" href={orderHref(first.color)}>Bestil i <span>{first.color.toLowerCase()}</span></a>
+      <Image src={threeHats} alt="Tre håndstrikkede og filtede uldhatte med striber i lilla og orange, blågrøn og gul samt rød og blå" widths={[480, 832, 1176]} sizes="(min-width: 896px) 848px, 100vw" class="mt-16 h-auto w-full rounded-3xl" />
     </section>
 
     <section class="bg-sand">
@@ -64,17 +70,15 @@ const first = hats[3];
 </style>
 
 <script>
-  const hat = document.querySelector("#try-hat")!;
+  const wool = document.querySelector("#try-hat [data-wool]")!;
   const order = document.querySelector<HTMLAnchorElement>("#try-order")!;
-  const buttons = document.querySelectorAll<HTMLButtonElement>("button[data-fill]");
+  const buttons = document.querySelectorAll<HTMLButtonElement>("button[data-wool]");
   for (const button of buttons) {
     button.addEventListener("click", () => {
-      const { fill, color, href } = button.dataset;
-      for (const el of hat.querySelectorAll("[data-hat]")) el.setAttribute("fill", fill!);
-      for (const el of hat.querySelectorAll("[data-detail]")) el.setAttribute("stroke", fill === "#0a3b10" ? "#fcf3e2" : "#0a3b10");
+      wool.setAttribute("href", button.dataset.wool!);
       for (const b of buttons) b.setAttribute("aria-pressed", String(b === button));
-      order.href = href!;
-      order.querySelector("span")!.textContent = color!.toLowerCase();
+      order.href = button.dataset.href!;
+      order.querySelector("span")!.textContent = button.dataset.color!.toLowerCase();
     });
   }
 </script>

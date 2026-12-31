@@ -1,12 +1,13 @@
 import { site } from "./site";
+import purple from "../assets/hatte/lilla-orange.jpg";
+import teal from "../assets/hatte/blaagroen-gul.jpg";
+import red from "../assets/hatte/roed-blaa.jpg";
 
+// Farveprøverne er nærbilleder af ulden på de rigtige hatte
 export const hats = [
-  { color: "Skovgrøn", fill: "#0a3b10" },
-  { color: "Råhvid", fill: "#f3e6cb" },
-  { color: "Orange", fill: "#fe8d02" },
-  { color: "Rust", fill: "#b4472b" },
-  { color: "Fjordblå", fill: "#5b8796" },
-  { color: "Lyng", fill: "#94648d" },
+  { color: "Lilla og orange", wool: purple },
+  { color: "Blågrøn og gul", wool: teal },
+  { color: "Rød og blå", wool: red },
 ];
 
 export const orderHref = (color?: string) =>
