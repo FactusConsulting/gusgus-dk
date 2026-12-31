@@ -1,7 +1,7 @@
 export const site = {
   name: "gusgus",
-  tagline: "Håndlavede uldhatte til saunagus",
-  description: "Saunahatte i uld, strikket og filtet i hånden. Hver hat bliver lavet på bestilling.",
+  tagline: "Håndstrikkede saunahatte i uld",
+  description: "Håndstrikkede saunahatte og saunahuer i uld til saunagus. Filtet i hånden og lavet på bestilling, kun til dig.",
   email: "jeanettbf01@gmail.com",
   // Sæt til false for at skjule siden for søgemaskiner
   indexable: true,
