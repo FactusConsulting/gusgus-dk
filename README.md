@@ -18,6 +18,8 @@ npm run preview   # vis produktions-build lokalt
 | Navn, beskrivelse, sælger, email, pris, synlighed i søgemaskiner | `src/config/site.ts` |
 | Forsiden | `src/pages/index.astro` |
 | Fælles layout og metadata | `src/layouts/BaseLayout.astro` |
+| Videoer fra Instagram og TikTok | `src/config/videos.ts` og `src/assets/videoer/` |
+| Citater fra kunder | `src/config/testimonials.ts` |
 | Logo / favicon | `src/assets/logo.svg` / `public/favicon.svg` |
 | Hattefarver, produktbilleder og emne i bestillingsmail | `src/config/hats.ts`, `src/assets/hatte/` og `src/assets/garn/` |
 | Farver og globale stilarter | `src/styles/global.css` |

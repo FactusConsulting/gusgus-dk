@@ -1,0 +1,22 @@
+---
+import { testimonials } from "../config/testimonials";
+---
+
+{testimonials.length > 0 && (
+  <section class="mx-auto max-w-6xl px-6 py-16 md:py-24">
+    <h2 class="text-center text-4xl font-bold md:text-5xl">Det siger kunderne</h2>
+    <ul class="mt-10 flex flex-wrap justify-center gap-6">
+      {testimonials.map((t) => (
+        <li class="w-full md:w-[calc((100%-3rem)/3)]">
+          <figure class="flex h-full flex-col rounded-3xl bg-sand/50 p-8">
+            <blockquote class="text-xl leading-relaxed font-medium">”{t.quote}”</blockquote>
+            <figcaption class="mt-auto pt-6">
+              <span class="font-semibold">{t.name}</span>
+              {t.detail && <span class="block">{t.detail}</span>}
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

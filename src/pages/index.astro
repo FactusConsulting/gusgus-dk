@@ -2,6 +2,8 @@
 import "@fontsource-variable/fredoka";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Logo from "../assets/logo.svg";
+import Testimonials from "../components/Testimonials.astro";
+import Videos from "../components/Videos.astro";
 import type { ImageMetadata } from "astro";
 import { getImage, Image } from "astro:assets";
 import { hats, nextHat, orderHref } from "../config/hats";
@@ -84,6 +86,11 @@ const first = choices[0];
         ))}
       </ol>
     </section>
+
+    <Videos />
+
+    <Testimonials />
+
     <p class="px-6 py-14 text-center text-2xl font-semibold text-balance">Først hatte. Senere mere sjov til saunagus.</p>
   </div>
 </BaseLayout>
