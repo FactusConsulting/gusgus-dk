@@ -1,9 +1,8 @@
 ---
-import "@fontsource-variable/caveat";
 import "@fontsource-variable/fredoka";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Logo from "../assets/logo.svg";
-import leatherMark from "../assets/laedermaerke.svg";
+import GooseMark from "../assets/gusgaas-enfarvet.svg";
 import Testimonials from "../components/Testimonials.astro";
 import Videos from "../components/Videos.astro";
 import type { ImageMetadata } from "astro";
@@ -30,14 +29,18 @@ const first = choices[0];
           <p class="mt-6 text-xl leading-relaxed">Håndstrikkede saunahatte og saunahuer i uld. Filtet og lavet kun til dig.</p>
           <a class="mt-8 inline-block rounded-full bg-forest px-8 py-4 text-xl font-semibold text-cream transition-transform hover:-rotate-2" href={orderHref()}>Bestil en hat</a>
         </div>
-        <div class="relative mx-auto w-64 md:w-full md:max-w-md">
-          <Logo class="goose h-auto w-full" aria-hidden="true" />
-          <div class="absolute top-[8%] -left-[14%] w-[46%] -rotate-6 md:top-[12%] md:-left-[8%] md:w-[40%]">
-            <p class="font-[Caveat_Variable] text-2xl leading-none font-bold md:text-4xl">Det er mig, der er gusgåsen</p>
-            <svg class="mt-1 ml-[38%] w-[62%]" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4c4 30 34 46 80 40M74 32l15 12-13 13" /></svg>
-          </div>
-        </div>
+        <Logo class="goose mx-auto h-auto w-64 md:w-full md:max-w-md" aria-hidden="true" />
       </div>
+    </section>
+
+    <section class="bg-forest px-6 py-24 text-center text-cream md:py-36">
+      <p class="text-3xl leading-snug font-medium md:text-5xl md:leading-snug">
+        Varmen ruller ind.<br />
+        Du lukker øjnene.<br />
+        Skuldrene falder ned.
+      </p>
+      <h2 class="mt-10 text-4xl font-bold md:mt-14 md:text-6xl">Nu er du gusgås.</h2>
+      <GooseMark class="mx-auto mt-14 h-auto w-16 md:mt-20 md:w-20" aria-hidden="true" />
     </section>
 
     <section class="mx-auto max-w-4xl px-6 py-16 text-center md:py-24">
@@ -56,17 +59,6 @@ const first = choices[0];
       <p class="mt-10 text-2xl font-semibold text-balance">Introduktionspris: {site.introPrice} kr. plus fragt</p>
       <a id="try-order" class="mt-6 inline-block rounded-full bg-forest px-8 py-4 text-xl font-semibold text-cream" href={orderHref(first.color)}>Bestil i <span>{first.color.toLowerCase()}</span></a>
       <Image src={threeHats} alt="De tre uldhatte ved siden af hinanden: lilla og orange, blågrøn og gul samt rød og blå" widths={[600, 1000, 1700]} sizes="(min-width: 896px) 848px, 100vw" class="mt-16 h-auto w-full mix-blend-multiply" />
-    </section>
-
-    <section class="bg-forest text-cream">
-      <div class="mx-auto grid max-w-5xl items-center gap-10 px-6 py-16 md:grid-cols-[2fr_3fr] md:gap-20 md:py-24">
-        <img src={leatherMark.src} width="400" height="480" loading="lazy" alt="Lædermærke med gusgåsen præget i" class="mx-auto h-auto w-52 -rotate-3 md:w-full md:max-w-72" />
-        <div class="text-center md:text-left">
-          <h2 class="text-4xl font-bold text-balance md:text-5xl">Kend den på gåsen</h2>
-          <p class="mt-6 text-xl leading-relaxed">Gusgåsen lukker øjnene, trækker hatten ned om ørerne og nyder varmen.</p>
-          <p class="mt-4 text-xl leading-relaxed">Den sidder som et lille lædermærke på alt fra gusgus. Først på hattene, senere på andre ting til saunagus.</p>
-        </div>
-      </div>
     </section>
 
     <section class="bg-sand">
@@ -93,7 +85,7 @@ const first = choices[0];
       <ol class="mx-auto grid max-w-6xl gap-12 px-6 py-16 text-center md:grid-cols-3 md:py-20">
         {[
           ["Skriv til mig"],
-          ["Jeg strikker, filter og sætter gusgåsen på", "Jeg laver hver hat i hånden i uld."],
+          ["Jeg strikker og filter", "Jeg laver hver hat i hånden i uld."],
           ["Hop i saunaen", "Hatten på, skuldrene ned."],
         ].map(([title, text], i) => (
           <li>
@@ -112,7 +104,7 @@ const first = choices[0];
 
     <div class="flex flex-col items-center justify-center gap-5 px-6 py-14 text-center md:flex-row">
       <Logo class="h-auto w-14" aria-hidden="true" />
-      <p class="text-2xl font-semibold text-balance">Først hatte. Senere mere sjov fra gusgåsen.</p>
+      <p class="text-2xl font-semibold text-balance">Først hatte. Senere mere til gusgåsen i dig.</p>
     </div>
   </div>
 </BaseLayout>
