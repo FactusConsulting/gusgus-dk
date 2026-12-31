@@ -5,6 +5,7 @@ import Logo from "../assets/logo.svg";
 import { getImage, Image } from "astro:assets";
 import { hats, orderHref } from "../config/hats";
 import threeHats from "../assets/hatte/tre-hatte.jpg";
+import woolCloseUp from "../assets/hatte/uld.jpg";
 import { site } from "../config/site";
 
 const choices = await Promise.all(
@@ -38,6 +39,15 @@ const first = choices[0];
       </div>
       <a id="try-order" class="mt-10 inline-block rounded-full bg-forest px-8 py-4 text-xl font-semibold text-cream" href={orderHref(first.color)}>Bestil i <span>{first.color.toLowerCase()}</span></a>
       <Image src={threeHats} alt="De tre uldhatte ved siden af hinanden: lilla og orange, blågrøn og gul samt rød og blå" widths={[600, 1000, 1700]} sizes="(min-width: 896px) 848px, 100vw" class="mt-16 h-auto w-full mix-blend-multiply" />
+    </section>
+
+    <section class="mx-auto grid max-w-5xl items-center gap-10 px-6 pb-16 md:grid-cols-2 md:gap-16 md:pb-24">
+      <Image src={woolCloseUp} alt="Nærbillede af filtet uld med striber i lilla, orange og sort" widths={[480, 738]} sizes="(min-width: 768px) 450px, 100vw" class="aspect-4/3 h-auto w-full rounded-3xl object-cover" />
+      <div>
+        <h2 class="text-4xl font-bold md:text-5xl">Om garnet</h2>
+        <p class="mt-6 text-lg leading-relaxed">Jeg bruger 100 % ren uld fra Sydamerika. Ulden er mulesing-fri og kommer fra får med fokus på dyrevelfærd.</p>
+        <p class="mt-4 text-lg leading-relaxed">Garnet er genbrugsgarn, som får nyt liv i mine håndlavede saunahatte. Farver og nuancer varierer, og hver hue får derfor sit eget udtryk. Ingen huer er helt ens.</p>
+      </div>
     </section>
 
     <section class="bg-sand">
