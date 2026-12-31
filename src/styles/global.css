@@ -1,1 +1,8 @@
 @import "tailwindcss";
+
+/* Farver fra logoet */
+@theme {
+  --color-forest: #0a3b10;
+  --color-cream: #fcf3e2;
+  --color-beak: #fe8d02;
+}

@@ -1,9 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { site } from "../config/site";
+import Logo from "../assets/logo.svg";
 ---
 
 <BaseLayout>
-  <h1 class="text-5xl font-bold tracking-tight md:text-7xl">{site.name}</h1>
-  <p class="mt-6 text-lg text-zinc-600">Siden er på vej.</p>
+  <Logo class="h-auto w-48 md:w-64" aria-hidden="true" />
+  <h1 class="mt-8 text-5xl font-bold tracking-tight md:text-7xl">{site.name}</h1>
+  <p class="mt-4 text-lg">Siden er på vej.</p>
 </BaseLayout>

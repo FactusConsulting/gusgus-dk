@@ -18,7 +18,8 @@ npm run preview   # vis produktions-build lokalt
 | Navn, beskrivelse, email, firma, synlighed i søgemaskiner | `src/config/site.ts` |
 | Forsiden | `src/pages/index.astro` |
 | Fælles layout, metadata og footer | `src/layouts/BaseLayout.astro` |
-| Globale stilarter | `src/styles/global.css` |
+| Logo / favicon | `src/assets/logo.svg` / `public/favicon.svg` |
+| Farver og globale stilarter | `src/styles/global.css` |
 
 Siden er skjult for søgemaskiner, indtil `indexable` sættes til `true` i `src/config/site.ts`.
 
