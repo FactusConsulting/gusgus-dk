@@ -15,7 +15,7 @@ npm run preview   # vis produktions-build lokalt
 
 | Vil du rette… | Find filen her |
 | :-- | :-- |
-| Navn, beskrivelse, sælger, email, synlighed i søgemaskiner | `src/config/site.ts` |
+| Navn, beskrivelse, sælger, email, pris, synlighed i søgemaskiner | `src/config/site.ts` |
 | Forsiden | `src/pages/index.astro` |
 | Fælles layout og metadata | `src/layouts/BaseLayout.astro` |
 | Logo / favicon | `src/assets/logo.svg` / `public/favicon.svg` |
