@@ -1,35 +1,20 @@
 ---
-import type { HatShape } from "../config/hats";
-
 interface Props {
   fill: string;
-  shape?: HatShape;
-  outline?: string;
   class?: string;
 }
 
-const { fill, shape = "klokke", outline = "#0a3b10", class: className } = Astro.props;
+const { fill, class: className } = Astro.props;
+const outline = "#0a3b10";
 // Masker og kant skal kunne ses, når hatten har samme farve som omridset
 const detail = fill === outline ? "#fcf3e2" : outline;
-const stitch = (x: number, y: number) => `M${x - 6} ${y - 4}L${x} ${y + 4}L${x + 6} ${y - 4}`;
-const positions = shape === "spids" ? [[100, 70], [84, 94], [116, 94]] : [[84, 66], [116, 66], [68, 88], [100, 88], [132, 88]];
-const stitches = positions.map(([x, y]) => stitch(x, y)).join("");
 ---
 
 <svg viewBox="0 0 200 160" class={className} fill="none" stroke={outline} stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <ellipse cx="100" cy="21" rx="12" ry="15" />
-  {shape === "klokke" && (
-    <path data-hat fill={fill} d="M30 144C14 142 12 126 22 114C42 90 36 38 100 38C164 38 158 90 178 114C188 126 186 142 170 144C130 132 70 132 30 144Z" />
-  )}
-  {shape === "spids" && (
-    <path data-hat fill={fill} d="M28 146C12 143 12 126 26 118C58 98 72 66 90 42Q100 32 110 42C128 66 142 98 174 118C188 126 188 143 172 146C130 134 70 134 28 146Z" />
-  )}
-  {shape === "rund" && (
-    <>
-      <path data-hat fill={fill} d="M36 114C36 62 62 38 100 38C138 38 164 62 164 114Z" />
-      <rect data-hat fill={fill} x="22" y="110" width="156" height="36" rx="18" />
-    </>
-  )}
-  <path data-detail stroke={detail} stroke-width="4" opacity=".55" d={stitches} />
-  {shape !== "rund" && <path data-detail stroke={detail} stroke-width="4" opacity=".55" d="M44 118C80 106 120 106 156 118" />}
+  <path data-hat fill={fill} d="M30 144C14 142 12 126 22 114C42 90 36 38 100 38C164 38 158 90 178 114C188 126 186 142 170 144C130 132 70 132 30 144Z" />
+  <g data-detail stroke={detail} stroke-width="4" opacity=".55">
+    <path d="M78 62l6 8 6-8M110 62l6 8 6-8M62 84l6 8 6-8M94 84l6 8 6-8M126 84l6 8 6-8" />
+    <path d="M44 118C80 106 120 106 156 118" />
+  </g>
 </svg>

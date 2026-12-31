@@ -1,5 +1,5 @@
 export const site = {
-  name: "GusGus",
+  name: "gusgus",
   tagline: "Håndlavede uldhatte til saunagus",
   description: "Saunahatte i uld, strikket og filtet i hånden. Hver hat bliver lavet på bestilling.",
   email: "lars@factus.dk",
