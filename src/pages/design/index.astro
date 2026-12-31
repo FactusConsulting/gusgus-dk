@@ -1,0 +1,56 @@
+---
+import "../../styles/global.css";
+
+const designs = [
+  { id: "a", name: "A: Legende" },
+  { id: "b", name: "B: Roligt håndværk" },
+  { id: "c", name: "C: Butik" },
+];
+---
+
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Designforslag · GusGus</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-zinc-100 p-4 text-zinc-900 lg:h-screen">
+    <header class="flex flex-wrap items-center gap-x-8 gap-y-2 pb-4">
+      <h1 class="text-xl font-bold">Designforslag</h1>
+      <fieldset class="flex gap-5">
+        <legend class="sr-only">Vis som</legend>
+        <label class="cursor-pointer"><input type="radio" name="width" value="390" checked /> Mobil</label>
+        <label class="cursor-pointer"><input type="radio" name="width" value="1280" /> Computer</label>
+      </fieldset>
+    </header>
+    <main class="grid flex-1 gap-4 lg:min-h-0 lg:grid-cols-3">
+      {designs.map((d) => (
+        <section class="flex h-[80vh] min-w-0 flex-col lg:h-auto">
+          <h2 class="flex justify-between pb-2 font-semibold">{d.name}<a class="font-normal underline" href={`/design/${d.id}`} target="_blank">Åbn i fuld størrelse</a></h2>
+          <div class="frame relative flex-1 overflow-hidden rounded-lg border border-zinc-300 bg-white">
+            <iframe class="absolute top-0 left-0 origin-top-left" src={`/design/${d.id}`} title={d.name}></iframe>
+          </div>
+        </section>
+      ))}
+    </main>
+    <script>
+      const frames = document.querySelectorAll<HTMLElement>(".frame");
+      const fit = () => {
+        const width = Number(document.querySelector<HTMLInputElement>("input[name=width]:checked")!.value);
+        for (const frame of frames) {
+          const scale = Math.min(1, frame.clientWidth / width);
+          const iframe = frame.querySelector("iframe")!;
+          iframe.style.width = `${width}px`;
+          iframe.style.height = `${frame.clientHeight / scale}px`;
+          iframe.style.transform = `translateX(${(frame.clientWidth - width * scale) / 2}px) scale(${scale})`;
+        }
+      };
+      const observer = new ResizeObserver(fit);
+      for (const frame of frames) observer.observe(frame);
+      for (const input of document.querySelectorAll("input[name=width]")) input.addEventListener("change", fit);
+    </script>
+  </body>
+</html>
