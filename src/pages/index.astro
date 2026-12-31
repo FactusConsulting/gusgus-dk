@@ -2,10 +2,62 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { site } from "../config/site";
 import Logo from "../assets/logo.svg";
+
+const orderHref = `mailto:${site.email}?subject=${encodeURIComponent("Bestilling af saunahat")}`;
+
+const qualities = [
+  { title: "Strikket i hånden", text: "Hver hat bliver strikket i uld, maske for maske." },
+  { title: "Filtet", text: "Efter strikningen bliver hatten filtet, så ulden bliver tæt og blød." },
+  { title: "Lavet til dig", text: "Vi laver først hatten, når du bestiller den. Du er med til at bestemme, hvordan den bliver." },
+];
+
+const steps = [
+  { title: "Skriv til os", text: "Fortæl, hvad du drømmer om. Vi aftaler størrelse, farve og pris." },
+  { title: "Vi strikker og filter", text: "Din hat bliver lavet i hånden, fra garn til færdig hat." },
+  { title: "Klar til gus", text: "Tag hatten på, find din plads på bænken, og nyd varmen." },
+];
 ---
 
 <BaseLayout>
-  <Logo class="h-auto w-48 md:w-64" aria-hidden="true" />
-  <h1 class="mt-8 text-5xl font-bold tracking-tight md:text-7xl">{site.name}</h1>
-  <p class="mt-4 text-lg">Siden er på vej.</p>
+  <section class="mx-auto grid max-w-5xl items-center gap-12 px-6 py-16 md:grid-cols-[3fr_2fr] md:py-28">
+    <div class="text-center md:text-left">
+      <p class="text-lg font-semibold">{site.name}</p>
+      <h1 class="mt-3 text-4xl font-bold tracking-tight text-balance md:text-6xl">Håndlavede uldhatte til saunagus</h1>
+      <p class="mt-6 text-lg leading-relaxed md:text-xl">
+        Strikket, filtet og lavet på bestilling. En god hat skærmer hoved og hår mod den værste varme, så du kan nyde gusen lidt længere.
+      </p>
+      <a class="mt-8 inline-block rounded-full bg-forest px-7 py-3.5 font-semibold text-cream hover:bg-forest/90" href={orderHref}>Bestil en hat</a>
+    </div>
+    <Logo class="order-first mx-auto h-auto w-44 md:order-last md:w-full md:max-w-72" aria-hidden="true" />
+  </section>
+
+  <section class="bg-forest text-cream">
+    <div class="mx-auto max-w-5xl px-6 py-16 md:py-20">
+      <h2 class="text-3xl font-bold tracking-tight">Uld, hænder og god tid</h2>
+      <div class="mt-10 grid gap-10 md:grid-cols-3">
+        {qualities.map((q) => (
+          <div>
+            <h3 class="text-xl font-semibold">{q.title}</h3>
+            <p class="mt-2 leading-relaxed">{q.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-6 py-16 md:py-20">
+    <h2 class="text-3xl font-bold tracking-tight">Sådan får du din hat</h2>
+    <ol class="mt-10 grid gap-10 md:grid-cols-3">
+      {steps.map((s, i) => (
+        <li>
+          <span class="flex size-10 items-center justify-center rounded-full bg-beak font-bold" aria-hidden="true">{i + 1}</span>
+          <h3 class="mt-4 text-xl font-semibold">{s.title}</h3>
+          <p class="mt-2 leading-relaxed">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-14 border-t border-forest/20 pt-8 text-lg">
+      Vi begynder med hattene. Senere kommer der mere til saunagus.
+    </p>
+  </section>
 </BaseLayout>

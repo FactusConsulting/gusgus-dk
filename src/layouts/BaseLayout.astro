@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { title, description = site.description } = Astro.props;
-const fullTitle = title ? `${title} · ${site.name}` : site.name;
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.tagline}`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -30,7 +30,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:site_name" content={site.name} />
   </head>
   <body class="flex min-h-screen flex-col bg-cream text-forest antialiased">
-    <main class="flex flex-1 flex-col items-center justify-center px-6 text-center">
+    <main class="flex-1">
       <slot />
     </main>
     <footer class="px-6 py-8 text-center text-sm">

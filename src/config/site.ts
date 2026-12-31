@@ -1,6 +1,7 @@
 export const site = {
   name: "GusGus",
-  description: "GusGus – siden er på vej.",
+  tagline: "Håndlavede uldhatte til saunagus",
+  description: "Saunahatte i uld, strikket og filtet i hånden. Hver hat bliver lavet på bestilling.",
   email: "lars@factus.dk",
   company: {
     legalName: "Factus Consulting ApS",
