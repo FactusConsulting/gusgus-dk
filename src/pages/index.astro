@@ -2,14 +2,16 @@
 import "@fontsource-variable/fredoka";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Logo from "../assets/logo.svg";
+import type { ImageMetadata } from "astro";
 import { getImage, Image } from "astro:assets";
-import { hats, orderHref } from "../config/hats";
+import { hats, nextHat, orderHref } from "../config/hats";
 import threeHats from "../assets/hatte/tre-hatte.jpg";
 import woolCloseUp from "../assets/hatte/uld.jpg";
 import { site } from "../config/site";
 
+const webp = async (src: ImageMetadata) => (await getImage({ src, width: Math.min(src.width, 800), format: "webp", quality: 80 })).src;
 const choices = await Promise.all(
-  hats.map(async ({ color, photo }) => ({ color, photo: (await getImage({ src: photo, width: Math.min(photo.width, 800), format: "webp", quality: 80 })).src })),
+  hats.map(async ({ color, photo, yarn }) => ({ color, photo: await webp(photo), yarn: await webp(yarn) })),
 );
 const first = choices[0];
 ---
@@ -30,23 +32,38 @@ const first = choices[0];
 
     <section class="mx-auto max-w-4xl px-6 py-16 text-center md:py-24">
       <h2 class="text-4xl font-bold md:text-5xl">Hvilken farve er du?</h2>
-      <p class="mt-4 text-lg">Tryk på en farve, og prøv hatten.</p>
-      <img id="try-hat" class="mx-auto mt-6 aspect-square w-72 mix-blend-multiply md:w-96" src={first.photo} width="511" height="517" alt={`Uldhat i ${first.color.toLowerCase()}`} />
+      <p class="mt-4 text-lg">Tryk på en farve, og se vejen fra nøgle til hat.</p>
+      <div class="mx-auto mt-8 grid max-w-3xl grid-cols-[2fr_auto_3fr] items-end gap-2 md:gap-6">
+        <img id="try-yarn" class="w-full" src={first.yarn} width="720" height="720" alt={`Garnnøgle i ${first.color.toLowerCase()}`} />
+        <svg class="mb-10 w-7 md:mb-24 md:w-14" viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h41M35 3l9 9-9 9" /></svg>
+        <img id="try-hat" class="aspect-square w-full mix-blend-multiply" src={first.photo} width="511" height="517" alt={`Uldhat i ${first.color.toLowerCase()}`} />
+      </div>
       <div class="mt-8 flex flex-wrap justify-center gap-4" role="group" aria-label="Vælg farve">
         {choices.map((h) => (
-          <button type="button" class="size-20 cursor-pointer bg-size-[320%] bg-position-[50%_38%] rounded-full border-4 border-forest transition-transform hover:scale-110 aria-pressed:outline-4 aria-pressed:outline-offset-4 aria-pressed:outline-forest" style={`background-image:url(${h.photo})`} data-color={h.color} data-photo={h.photo} data-href={orderHref(h.color)} aria-label={h.color} aria-pressed={h === first ? "true" : "false"} />
+          <button type="button" class="size-20 cursor-pointer bg-size-[320%] bg-position-[50%_38%] rounded-full border-4 border-forest transition-transform hover:scale-110 aria-pressed:outline-4 aria-pressed:outline-offset-4 aria-pressed:outline-forest" style={`background-image:url(${h.photo})`} data-color={h.color} data-photo={h.photo} data-yarn={h.yarn} data-href={orderHref(h.color)} aria-label={h.color} aria-pressed={h === first ? "true" : "false"} />
         ))}
       </div>
       <a id="try-order" class="mt-10 inline-block rounded-full bg-forest px-8 py-4 text-xl font-semibold text-cream" href={orderHref(first.color)}>Bestil i <span>{first.color.toLowerCase()}</span></a>
       <Image src={threeHats} alt="De tre uldhatte ved siden af hinanden: lilla og orange, blågrøn og gul samt rød og blå" widths={[600, 1000, 1700]} sizes="(min-width: 896px) 848px, 100vw" class="mt-16 h-auto w-full mix-blend-multiply" />
     </section>
 
-    <section class="mx-auto grid max-w-5xl items-center gap-10 px-6 pb-16 md:grid-cols-2 md:gap-16 md:pb-24">
+    <section class="bg-sand">
+      <div class="mx-auto grid max-w-5xl items-center gap-8 px-6 py-16 md:grid-cols-2 md:gap-16 md:py-20">
+        <div class="text-center md:text-left">
+          <h2 class="text-4xl font-bold text-balance md:text-5xl">Hvad bliver det her til?</h2>
+          <p class="mt-6 text-lg leading-relaxed">Nøglet er klar, men hatten er ikke strikket endnu. Skal den være din?</p>
+          <a class="mt-8 inline-block rounded-full bg-forest px-8 py-4 text-xl font-semibold text-cream" href={orderHref(nextHat.color)}>Bestil hatten i det her garn</a>
+        </div>
+        <Image src={nextHat.yarn} alt={`Garnnøgle i ${nextHat.color.toLowerCase()}`} widths={[400, 720]} sizes="(min-width: 768px) 420px, 80vw" class="mx-auto h-auto w-4/5 max-w-md md:w-full" />
+      </div>
+    </section>
+
+    <section class="mx-auto grid max-w-5xl items-center gap-10 px-6 py-16 md:grid-cols-2 md:gap-16 md:py-24">
       <Image src={woolCloseUp} alt="Nærbillede af filtet uld med striber i lilla, orange og sort" widths={[480, 738]} sizes="(min-width: 768px) 450px, 100vw" class="aspect-4/3 h-auto w-full rounded-3xl object-cover" />
       <div>
         <h2 class="text-4xl font-bold md:text-5xl">Om garnet</h2>
-        <p class="mt-6 text-lg leading-relaxed">Jeg bruger 100 % ren uld fra Sydamerika. Ulden er mulesing-fri og kommer fra får med fokus på dyrevelfærd.</p>
-        <p class="mt-4 text-lg leading-relaxed">Garnet er genbrugsgarn, som får nyt liv i mine håndlavede saunahatte. Farver og nuancer varierer, og hver hue får derfor sit eget udtryk. Ingen huer er helt ens.</p>
+        <p class="mt-6 text-lg leading-relaxed">Jeg strikker i 100 % ren uld fra Sydamerika. Ulden er mulesing-fri, og garnet er certificeret efter OEKO-TEX® STANDARD 100, så det er testet for skadelige stoffer.</p>
+        <p class="mt-4 text-lg leading-relaxed">Farver og nuancer skifter gennem hele nøglet. Derfor får hver hue sit eget udtryk, og ingen er helt ens.</p>
       </div>
     </section>
 
@@ -80,12 +97,17 @@ const first = choices[0];
 
 <script>
   const hat = document.querySelector<HTMLImageElement>("#try-hat")!;
+  const yarn = document.querySelector<HTMLImageElement>("#try-yarn")!;
   const order = document.querySelector<HTMLAnchorElement>("#try-order")!;
   const buttons = document.querySelectorAll<HTMLButtonElement>("button[data-photo]");
   for (const button of buttons) {
+    // Hent nøglet på forhånd, så skiftet ikke blinker
+    new Image().src = button.dataset.yarn!;
     button.addEventListener("click", () => {
       hat.src = button.dataset.photo!;
       hat.alt = `Uldhat i ${button.dataset.color!.toLowerCase()}`;
+      yarn.src = button.dataset.yarn!;
+      yarn.alt = `Garnnøgle i ${button.dataset.color!.toLowerCase()}`;
       for (const b of buttons) b.setAttribute("aria-pressed", String(b === button));
       order.href = button.dataset.href!;
       order.querySelector("span")!.textContent = button.dataset.color!.toLowerCase();
