@@ -1,0 +1,34 @@
+# gusgus.dk
+
+Statisk site bygget med [Astro](https://astro.build) + [Tailwind CSS v4](https://tailwindcss.com), hostet på Cloudflare Workers (static assets). Samme opsætning som [factus.dk](https://github.com/FactusConsulting/factus-dk) og [ai-ops.dk](https://github.com/Larswa/ai-ops-dk).
+
+## Lokalt
+
+```sh
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # statisk site i ./dist/
+npm run preview   # vis produktions-build lokalt
+```
+
+## Hvor du redigerer hvad
+
+| Vil du rette… | Find filen her |
+| :-- | :-- |
+| Navn, beskrivelse, email, firma, synlighed i søgemaskiner | `src/config/site.ts` |
+| Forsiden | `src/pages/index.astro` |
+| Fælles layout, metadata og footer | `src/layouts/BaseLayout.astro` |
+| Globale stilarter | `src/styles/global.css` |
+
+Siden er skjult for søgemaskiner, indtil `indexable` sættes til `true` i `src/config/site.ts`.
+
+## Deploy
+
+Cloudflare Workers Builds er koblet til dette repo. Push til `main` deployer til produktion; andre branches får en preview-URL.
+
+| Indstilling | Værdi |
+| :-- | :-- |
+| Worker | `gusgus-dk` |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Domæner | `gusgus.dk`, `www.gusgus.dk` (sat i `wrangler.jsonc`) |

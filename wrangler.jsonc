@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gusgus-dk",
+  "compatibility_date": "2026-05-10",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  // Domænerne oprettes (inkl. DNS og certifikat) ved deploy
+  "routes": [
+    { "pattern": "gusgus.dk", "custom_domain": true },
+    { "pattern": "www.gusgus.dk", "custom_domain": true }
+  ],
+  // Slås ellers fra, når der er routes; preview-URL'er bruger workers.dev
+  "workers_dev": true,
+  "preview_urls": true,
+  // Kræves af `wrangler preview`, som Workers Builds kører for ikke-produktions-branches
+  "previews": {}
+}
