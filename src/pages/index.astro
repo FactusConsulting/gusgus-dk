@@ -4,6 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Hat from "../components/Hat.astro";
 import Logo from "../assets/logo.svg";
 import { hats, orderHref } from "../config/hats";
+import { site } from "../config/site";
 
 const first = hats[3];
 ---
@@ -11,14 +12,14 @@ const first = hats[3];
 <BaseLayout>
   <div class="font-[Fredoka_Variable]">
     <section class="overflow-hidden bg-sand">
-      <div class="mx-auto grid max-w-6xl items-end gap-6 px-6 pt-14 md:grid-cols-2 md:pt-20">
-        <div class="pb-4 text-center md:pb-24 md:text-left">
+      <div class="mx-auto grid max-w-6xl items-center gap-10 px-6 py-14 md:grid-cols-2 md:py-20">
+        <div class="text-center md:text-left">
           <p class="text-5xl font-medium tracking-tight md:text-6xl">gusgus</p>
           <h1 class="mt-6 text-5xl leading-none font-semibold text-balance md:text-7xl">Gus med hat på</h1>
           <p class="mt-6 text-xl leading-relaxed">Håndlavede uldhatte til saunagus. Strikket, filtet og lavet kun til dig.</p>
           <a class="mt-8 inline-block rounded-full bg-forest px-8 py-4 text-xl font-semibold text-cream transition-transform hover:-rotate-2" href={orderHref()}>Bestil en hat</a>
         </div>
-        <Logo class="goose mx-auto -mb-10 h-auto w-64 md:-mb-20 md:w-full md:max-w-md" aria-hidden="true" />
+        <Logo class="goose mx-auto h-auto w-64 md:w-full md:max-w-md" aria-hidden="true" />
       </div>
     </section>
 
@@ -45,6 +46,7 @@ const first = hats[3];
             <span class="text-7xl font-bold" aria-hidden="true">{i + 1}</span>
             <h3 class="mt-3 text-2xl font-semibold">{title}</h3>
             <p class="mt-2 text-lg">{text}</p>
+            {i === 0 && <a class="mt-2 inline-block text-lg font-medium underline underline-offset-4" href={orderHref()}>{site.email}</a>}
           </li>
         ))}
       </ol>
