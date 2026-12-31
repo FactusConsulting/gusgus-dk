@@ -22,7 +22,7 @@ npm run preview   # vis produktions-build lokalt
 | Hattefarver og emne i bestillingsmail | `src/config/hats.ts` |
 | Farver og globale stilarter | `src/styles/global.css` |
 
-Siden er skjult for søgemaskiner, indtil `indexable` sættes til `true` i `src/config/site.ts`.
+Siden kan findes af søgemaskiner. Sæt `indexable` til `false` i `src/config/site.ts` for at skjule den.
 
 ## Deploy
 
