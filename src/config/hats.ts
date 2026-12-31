@@ -3,11 +3,11 @@ import purple from "../assets/hatte/lilla-orange.jpg";
 import teal from "../assets/hatte/blaagroen-gul.jpg";
 import red from "../assets/hatte/roed-blaa.jpg";
 
-// Farveprøverne er nærbilleder af ulden på de rigtige hatte
+// Produktbilleder på hvid baggrund. Farveknapperne viser et udsnit af samme billede
 export const hats = [
-  { color: "Lilla og orange", wool: purple },
-  { color: "Blågrøn og gul", wool: teal },
-  { color: "Rød og blå", wool: red },
+  { color: "Lilla og orange", photo: purple },
+  { color: "Blågrøn og gul", photo: teal },
+  { color: "Rød og blå", photo: red },
 ];
 
 export const orderHref = (color?: string) =>

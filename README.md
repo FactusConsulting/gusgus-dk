@@ -19,7 +19,7 @@ npm run preview   # vis produktions-build lokalt
 | Forsiden | `src/pages/index.astro` |
 | Fælles layout og metadata | `src/layouts/BaseLayout.astro` |
 | Logo / favicon | `src/assets/logo.svg` / `public/favicon.svg` |
-| Hattefarver, billeder af ulden og emne i bestillingsmail | `src/config/hats.ts` og `src/assets/hatte/` |
+| Hattefarver, produktbilleder og emne i bestillingsmail | `src/config/hats.ts` og `src/assets/hatte/` |
 | Farver og globale stilarter | `src/styles/global.css` |
 
 Siden kan findes af søgemaskiner. Sæt `indexable` til `false` i `src/config/site.ts` for at skjule den.
