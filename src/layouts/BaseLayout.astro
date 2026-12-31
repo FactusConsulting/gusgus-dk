@@ -33,9 +33,5 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <main class="flex-1">
       <slot />
     </main>
-    <footer class="px-6 py-8 text-center text-sm">
-      {site.company.legalName} · CVR {site.company.cvr} ·{" "}
-      <a class="underline underline-offset-4 hover:decoration-beak" href={`mailto:${site.email}`}>{site.email}</a>
-    </footer>
   </body>
 </html>

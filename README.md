@@ -15,9 +15,9 @@ npm run preview   # vis produktions-build lokalt
 
 | Vil du rette… | Find filen her |
 | :-- | :-- |
-| Navn, beskrivelse, email, firma, synlighed i søgemaskiner | `src/config/site.ts` |
+| Navn, beskrivelse, email, synlighed i søgemaskiner | `src/config/site.ts` |
 | Forsiden | `src/pages/index.astro` |
-| Fælles layout, metadata og footer | `src/layouts/BaseLayout.astro` |
+| Fælles layout og metadata | `src/layouts/BaseLayout.astro` |
 | Logo / favicon | `src/assets/logo.svg` / `public/favicon.svg` |
 | Hattefarver og emne i bestillingsmail | `src/config/hats.ts` |
 | Farver og globale stilarter | `src/styles/global.css` |
