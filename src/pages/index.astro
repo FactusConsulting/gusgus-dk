@@ -21,29 +21,20 @@ const first = choices[0];
 
 <BaseLayout>
   <div class="font-[Fredoka_Variable]">
-    <section class="overflow-hidden bg-sand">
-      <div class="mx-auto grid max-w-6xl items-center gap-10 px-6 py-14 md:grid-cols-2 md:py-20">
-        <div class="text-center md:text-left">
+    {/* Gåsen rager ned i den lyse flade under toppen */}
+    <section class="relative z-10 bg-sand">
+      <div class="mx-auto grid max-w-6xl items-center gap-10 px-6 pt-14 md:grid-cols-2 md:pt-20">
+        <div class="text-center md:pb-10 md:text-left">
           <p class="text-5xl font-medium tracking-tight md:text-6xl">gusgus</p>
           <h1 class="mt-6 text-5xl leading-none font-semibold text-balance md:text-7xl">Gus med hat på</h1>
           <p class="mt-6 text-xl leading-relaxed">Håndstrikkede saunahatte og saunahuer i uld. Filtet og lavet kun til dig.</p>
           <a class="mt-8 inline-block rounded-full bg-forest px-8 py-4 text-xl font-semibold text-cream transition-transform hover:-rotate-2" href={orderHref()}>Bestil en hat</a>
         </div>
-        <Logo class="goose mx-auto h-auto w-64 md:w-full md:max-w-md" aria-hidden="true" />
+        <Logo class="goose mx-auto -mb-16 self-end h-auto w-64 md:-mb-28 md:w-full md:max-w-md" aria-hidden="true" />
       </div>
     </section>
 
-    <section class="bg-forest px-6 py-24 text-center text-cream md:py-36">
-      <p class="text-3xl leading-snug font-medium md:text-5xl md:leading-snug">
-        Varmen ruller ind.<br />
-        Du lukker øjnene.<br />
-        Skuldrene falder ned.
-      </p>
-      <h2 class="mt-10 text-4xl font-bold md:mt-14 md:text-6xl">Føl dig som en gusgås.</h2>
-      <GooseMark class="mx-auto mt-14 h-auto w-16 md:mt-20 md:w-20" aria-hidden="true" />
-    </section>
-
-    <section class="mx-auto max-w-4xl px-6 py-16 text-center md:py-24">
+    <section class="mx-auto max-w-4xl px-6 pt-32 pb-16 text-center md:pt-44 md:pb-24">
       <h2 class="text-4xl font-bold md:text-5xl">Hvilken farve er du?</h2>
       <p class="mt-4 text-lg">Tryk på en farve, og se vejen fra nøgle til hat.</p>
       <div class="mx-auto mt-8 grid max-w-3xl grid-cols-[2fr_auto_3fr] items-end gap-2 md:gap-6">
@@ -59,6 +50,16 @@ const first = choices[0];
       <p class="mt-10 text-2xl font-semibold text-balance">Introduktionspris: {site.introPrice} kr. plus fragt</p>
       <a id="try-order" class="mt-6 inline-block rounded-full bg-forest px-8 py-4 text-xl font-semibold text-cream" href={orderHref(first.color)}>Bestil i <span>{first.color.toLowerCase()}</span></a>
       <Image src={threeHats} alt="De tre uldhatte ved siden af hinanden: lilla og orange, blågrøn og gul samt rød og blå" widths={[600, 1000, 1700]} sizes="(min-width: 896px) 848px, 100vw" class="mt-16 h-auto w-full mix-blend-multiply" />
+    </section>
+
+    <section class="bg-forest px-6 py-24 text-center text-cream md:py-36">
+      <p class="text-3xl leading-snug font-medium md:text-5xl md:leading-snug">
+        Varmen ruller ind.<br />
+        Du lukker øjnene.<br />
+        Skuldrene falder ned.
+      </p>
+      <h2 class="mt-10 text-4xl font-bold md:mt-14 md:text-6xl">Føl dig som en gusgås.</h2>
+      <GooseMark class="mx-auto mt-14 h-auto w-16 md:mt-20 md:w-20" aria-hidden="true" />
     </section>
 
     <section class="bg-sand">
