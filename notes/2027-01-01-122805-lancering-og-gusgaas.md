@@ -4,7 +4,7 @@ type: session
 title: "Lancering af gusgus.dk og gusgåsen som brand"
 status: paused
 created: "2026-12-31"
-updated: "2027-01-01T12:28:05+01:00"
+updated: "2027-01-01T12:37:04+01:00"
 tags: [gusgus, website, brand, laedermaerke]
 summary: "gusgus.dk er live med pris og garn; ny gås i toppen, videoer og citater ligger kun i preview."
 next: "Få svar på, om den nye gås i toppen skal live nu, uden eksempelvideoer og eksempelcitater."
@@ -25,6 +25,8 @@ related: []
 
 ## Næste skridt
 
+Åbne spørgsmål samles i [issue #6](https://github.com/FactusConsulting/gusgus-dk/issues/6). Læs svarene der først.
+
 1. Få svar: Skal den nye gås i toppen og den lille gås nederst live nu?
    Hvis ja: tøm listerne i `src/config/videos.ts` og `src/config/testimonials.ts`. Tomme lister skjuler afsnittene. Kør `npm run build`, flet til `main`, og kontrollér gusgus.dk.
 2. Få svar: Skal ordet "gusgås" med ét sted, fx "Skuldrene ned. Hilsen gusgåsen." nederst? Lige nu står det ingen steder.
@@ -44,14 +46,14 @@ related: []
 
 ## Lædermærket
 
-Filerne ligger kun på Lars' PC i `D:\Downloads\gusgus-laedermaerke`, ikke i repoet:
+Filerne ligger i [`brand/laedermaerke/`](../brand/laedermaerke/):
 
 - `laedermaerke-gaaseform-laser.svg`: 33 × 40 mm, 32 syhuller (anbefalet)
 - `laedermaerke-firkant-laser.svg`: 35 × 42,5 mm, 42 syhuller
 - `sammenligning.png`, `laedermaerke-tegning.svg`, `gusgaas-til-praegning-20mm.svg`
 
 Sort graveres, blå er syhuller, rød skæres. Filerne er ikke afprøvet på en laser. Læderet er ikke testet i sauna. Brug vegetabilsk garvet læder, aldrig kromgarvet i laser. X1 Carbon kan ikke få laser.
-3D-filer af gåsen ligger i `D:\Downloads\gusgus-3d`.
+3D-filer af gåsen ligger i [`brand/3d/`](../brand/3d/). Mappen `brand/` kommer ikke med i `dist/` og vises derfor ikke på hjemmesiden.
 
 ## Kontrol
 

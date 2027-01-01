@@ -4,7 +4,7 @@ type: index
 title: "Noter for gusgus.dk"
 status: paused
 created: "2027-01-01T12:28:05+01:00"
-updated: "2027-01-01T12:28:05+01:00"
+updated: "2027-01-01T12:37:04+01:00"
 tags: [gusgus, website, brand]
 summary: "Indgang til arbejdsnoter for gusgus.dk."
 next: "Læs den aktuelle overlevering."

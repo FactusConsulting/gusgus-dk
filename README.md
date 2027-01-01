@@ -21,6 +21,7 @@ npm run preview   # vis produktions-build lokalt
 | Videoer fra Instagram og TikTok | `src/config/videos.ts` og `src/assets/videoer/` |
 | Citater fra kunder | `src/config/testimonials.ts` |
 | Logo / favicon | `src/assets/logo.svg` / `public/favicon.svg` |
+| Filer til lædermærke og 3D-print (vises ikke på siden) | `brand/laedermaerke/` og `brand/3d/` |
 | Hattefarver, produktbilleder og emne i bestillingsmail | `src/config/hats.ts`, `src/assets/hatte/` og `src/assets/garn/` |
 | Farver og globale stilarter | `src/styles/global.css` |
 
